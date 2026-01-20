@@ -27,6 +27,7 @@ set system host-name fw01-suat.gungor
 commit
 save
 exit
+
 Interface Configuration
 The firewall uses three Ethernet interfaces to logically separate network segments.
 

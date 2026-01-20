@@ -21,7 +21,8 @@ set system host-name fw01-suat.gungor
 commit
 save
 exit
----
+
+
 Interface Configuration
 
 fw01 uses three Ethernet interfaces to separate network segments.

@@ -28,9 +28,6 @@ Interface Configuration
 The firewall uses three Ethernet interfaces to logically separate network segments.
 
 Interface Descriptions
-
-Clear descriptions help with troubleshooting and log analysis.
-
 configure
 set interfaces ethernet eth0 description SEC350-WAN
 set interfaces ethernet eth1 description DMZ
@@ -47,7 +44,7 @@ WAN (eth0)
 
 Network: 10.0.17.0/24
 
-Purpose: Internet-facing WAN interface
+Purpose: Internet-facing interface
 
 set interfaces ethernet eth0 address 10.0.17.115/24
 
@@ -55,7 +52,7 @@ DMZ (eth1)
 
 Network: 172.16.50.0/29
 
-Purpose: DMZ Hosts (web01, log01)
+Purpose: DMZ hosts (web01, log01)
 
 set interfaces ethernet eth1 address 172.16.50.2/29
 
@@ -67,14 +64,14 @@ Purpose: Internal LAN (used in later labs)
 
 set interfaces ethernet eth2 address 172.16.150.2/24
 
-Commit Applied Changes
+Apply Changes
 commit
 save
 exit
 
 Default Route & DNS Configuration
 
-A default route was added for outbound traffic and DNS resolution through the SEC350 gateway.
+A default route and DNS server were configured to forward outbound traffic to the SEC350 gateway.
 
 configure
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
@@ -85,7 +82,7 @@ exit
 
 NAT Configuration (DMZ → WAN)
 
-Source NAT was configured to allow DMZ hosts to reach the internet using the firewall’s WAN IP.
+DMZ hosts use source NAT for outbound internet access.
 
 configure
 set nat source rule 10 description "NAT FROM DMZ to WAN"
@@ -96,7 +93,7 @@ commit
 save
 exit
 
-DNS Forwarding Configuration
+DNS Forwarding
 
 DNS forwarding allows DMZ hosts to resolve domains through the firewall.
 
@@ -108,18 +105,16 @@ commit
 save
 exit
 
-Verification & Testing
+Verification
+fw01
 
-The following checks were performed to validate connectivity:
+✔ ping google.com — WAN connectivity + DNS resolution
 
-fw01:
+web01
 
-ping google.com → Confirms WAN connectivity + DNS
+✔ ping 8.8.8.8 — NAT test
+✔ ping google.com — DNS forwarding test
 
-web01:
+Result
 
-ping 8.8.8.8 → Confirms NAT functionality
-
-ping google.com → Confirms DNS forwarding
-
-All tests completed successfully.
+All configurations and verification tests completed successfully.

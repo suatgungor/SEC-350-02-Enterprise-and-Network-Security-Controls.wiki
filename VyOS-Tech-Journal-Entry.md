@@ -35,7 +35,7 @@ exit
 VyOS uses three Ethernet interfaces to separate logical network segments.
 
 ### 4.1 Interface Descriptions
-
+```
 configure
 set interfaces ethernet eth0 description SEC350-WAN
 set interfaces ethernet eth1 description DMZ
@@ -43,7 +43,7 @@ set interfaces ethernet eth2 description LAN
 commit
 save
 exit
-
+```
 
 ### 4.2 IP Address Assignment
 
@@ -51,50 +51,50 @@ exit
 
 - **Network:** `10.0.17.0/24`
 - **Purpose:** Internet-facing interface
-
+```
 set interfaces ethernet eth0 address 10.0.17.115/24
-
+```
 #### DMZ (eth1)
 
 - **Network:** `172.16.50.0/29`
 - **Purpose:** DMZ Hosts (web01, log01)
-
+```
 set interfaces ethernet eth1 address 172.16.50.2/29
-
+```
 
 #### LAN (eth2)
 
 - **Network:** `172.16.150.0/24`
 - **Purpose:** Internal LAN (future labs)
-
+```
 set interfaces ethernet eth2 address 172.16.150.2/24
-
+```
 
 #### Commit Changes
-
+```
 commit
 save
 exit
-
+```
 
 
 ## 5. Default Route & DNS Configuration
 
 Default route and DNS server were configured to forward outbound traffic through the SEC350 gateway.
-
+```
 configure
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 set system name-server 10.0.17.2
 commit
 save
 exit
-
+```
 
 
 ## 6. NAT Configuration (DMZ → WAN)
 
 DMZ hosts use source NAT for outbound internet access.
-
+```
 configure
 set nat source rule 10 description "NAT FROM DMZ to WAN"
 set nat source rule 10 outbound-interface name eth0
@@ -103,13 +103,13 @@ set nat source rule 10 translation address masquerade
 commit
 save
 exit
-
+```
 
 
 ## 7. DNS Forwarding Configuration
 
 DNS forwarding allows DMZ hosts to resolve domain names via the firewall.
-
+```
 configure
 set service dns forwarding listen-address 172.16.50.2
 set service dns forwarding allow-from 172.16.50.0/29
@@ -117,7 +117,7 @@ set service dns forwarding system
 commit
 save
 exit
-
+```
 
 
 ## 8. Verification and Testing
@@ -134,9 +134,9 @@ Tests performed:
 
 - `ping 8.8.8.8` → verifies NAT translation
 - `ping google.com` → verifies DNS forwarding
-
+```
 All verification tests passed successfully.
-
+```
 
 ## 9. Result
 

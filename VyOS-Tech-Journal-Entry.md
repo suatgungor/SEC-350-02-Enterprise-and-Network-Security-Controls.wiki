@@ -27,6 +27,9 @@ commit
 save
 exit
 
+shell
+Copy code
+
 
 ## Interface Configuration
 
@@ -43,6 +46,9 @@ commit
 save
 exit
 
+markdown
+Copy code
+
 
 ## IP Address Assignment
 
@@ -56,6 +62,9 @@ Each interface was assigned a static IP based on the course IP spreadsheet.
 
 set interfaces ethernet eth0 address 10.0.17.115/24
 
+markdown
+Copy code
+
 
 ### DMZ (eth1)
 
@@ -63,6 +72,9 @@ set interfaces ethernet eth0 address 10.0.17.115/24
 - **Purpose:** DMZ hosts (web01, log01)  
 
 set interfaces ethernet eth1 address 172.16.50.2/29
+
+markdown
+Copy code
 
 
 ### LAN (eth2)
@@ -72,6 +84,8 @@ set interfaces ethernet eth1 address 172.16.50.2/29
 
 set interfaces ethernet eth2 address 172.16.150.2/24
 
+shell
+Copy code
 
 
 ### Apply Changes
@@ -80,6 +94,8 @@ commit
 save
 exit
 
+pgsql
+Copy code
 
 
 ## Default Route & DNS Configuration
@@ -92,6 +108,9 @@ set system name-server 10.0.17.2
 commit
 save
 exit
+
+bash
+Copy code
 
 
 ## NAT Configuration (DMZ → WAN)
@@ -107,6 +126,9 @@ commit
 save
 exit
 
+shell
+Copy code
+
 
 ## DNS Forwarding
 
@@ -119,6 +141,9 @@ set service dns forwarding system
 commit
 save
 exit
+
+markdown
+Copy code
 
 
 ## Verification & Testing

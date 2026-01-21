@@ -28,8 +28,6 @@ commit
 save
 exit
 
-shell
-Copy code
 
 
 ## 4. Interface Configuration
@@ -46,8 +44,6 @@ commit
 save
 exit
 
-markdown
-Copy code
 
 ### 4.2 IP Address Assignment
 
@@ -58,9 +54,6 @@ Copy code
 
 set interfaces ethernet eth0 address 10.0.17.115/24
 
-markdown
-Copy code
-
 #### DMZ (eth1)
 
 - **Network:** `172.16.50.0/29`
@@ -68,8 +61,6 @@ Copy code
 
 set interfaces ethernet eth1 address 172.16.50.2/29
 
-markdown
-Copy code
 
 #### LAN (eth2)
 
@@ -78,8 +69,6 @@ Copy code
 
 set interfaces ethernet eth2 address 172.16.150.2/24
 
-shell
-Copy code
 
 #### Commit Changes
 
@@ -87,8 +76,6 @@ commit
 save
 exit
 
-pgsql
-Copy code
 
 
 ## 5. Default Route & DNS Configuration
@@ -102,8 +89,6 @@ commit
 save
 exit
 
-bash
-Copy code
 
 
 ## 6. NAT Configuration (DMZ → WAN)
@@ -119,8 +104,6 @@ commit
 save
 exit
 
-pgsql
-Copy code
 
 
 ## 7. DNS Forwarding Configuration
@@ -135,8 +118,6 @@ commit
 save
 exit
 
-markdown
-Copy code
 
 
 ## 8. Verification and Testing

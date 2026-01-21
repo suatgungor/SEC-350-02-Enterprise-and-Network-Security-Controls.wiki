@@ -2,24 +2,25 @@
 ## VyOS Routing & DMZ Configuration
 
 
-### System Information
+## 1. System Information
 
-- **Hostname:** `fw01-suat.gungor`  
-- **Role:** Firewall / Router  
-- **Networks:** WAN, DMZ, LAN  
-
-
-## Overview
-
-In this lab, VyOS was configured as the primary firewall and router connecting the WAN, DMZ, and LAN networks. The firewall provides routing, NAT, and DNS forwarding services for hosts located in the DMZ. Proper interface configuration, static IP addressing, and logging-friendly hostnames were emphasized to support future monitoring and security labs.  
+| Field     | Value                   |
+|----------|-------------------------|
+| Hostname | `fw01-suat.gungor`      |
+| Role     | Firewall / Router       |
+| Networks | WAN, DMZ, LAN           |
 
 
-## Hostname Configuration
+## 2. Overview
 
-Setting an accurate hostname is critical for logging, troubleshooting, and long-term monitoring.  
+In this lab, VyOS was configured as the primary firewall and router connecting the WAN, DMZ, and LAN networks. The firewall provides routing, NAT, and DNS forwarding services for hosts located in the DMZ. Proper interface configuration, static addressing, and descriptive hostnames were used to support future monitoring and security labs.
 
 
-### Commands
+## 3. Hostname Configuration
+
+Setting an accurate hostname is critical for logging, troubleshooting, and long-term monitoring.
+
+**Commands:**
 
 configure
 set system host-name fw01-suat.gungor
@@ -31,12 +32,11 @@ shell
 Copy code
 
 
-## Interface Configuration
+## 4. Interface Configuration
 
-The firewall uses three Ethernet interfaces to logically separate network segments.  
+VyOS uses three Ethernet interfaces to separate logical network segments.
 
-
-### Interface Descriptions
+### 4.1 Interface Descriptions
 
 configure
 set interfaces ethernet eth0 description SEC350-WAN
@@ -49,46 +49,39 @@ exit
 markdown
 Copy code
 
+### 4.2 IP Address Assignment
 
-## IP Address Assignment
+#### WAN (eth0)
 
-Each interface was assigned a static IP based on the course IP spreadsheet.  
-
-
-### WAN (eth0)
-
-- **Network:** 10.0.17.0/24  
-- **Purpose:** Internet-facing interface  
+- **Network:** `10.0.17.0/24`
+- **Purpose:** Internet-facing interface
 
 set interfaces ethernet eth0 address 10.0.17.115/24
 
 markdown
 Copy code
 
+#### DMZ (eth1)
 
-### DMZ (eth1)
-
-- **Network:** 172.16.50.0/29  
-- **Purpose:** DMZ hosts (web01, log01)  
+- **Network:** `172.16.50.0/29`
+- **Purpose:** DMZ Hosts (web01, log01)
 
 set interfaces ethernet eth1 address 172.16.50.2/29
 
 markdown
 Copy code
 
+#### LAN (eth2)
 
-### LAN (eth2)
-
-- **Network:** 172.16.150.0/24  
-- **Purpose:** Internal LAN (used in later labs)  
+- **Network:** `172.16.150.0/24`
+- **Purpose:** Internal LAN (future labs)
 
 set interfaces ethernet eth2 address 172.16.150.2/24
 
 shell
 Copy code
 
-
-### Apply Changes
+#### Commit Changes
 
 commit
 save
@@ -98,9 +91,9 @@ pgsql
 Copy code
 
 
-## Default Route & DNS Configuration
+## 5. Default Route & DNS Configuration
 
-A default route and DNS server were configured to forward outbound traffic to the SEC350 gateway.  
+Default route and DNS server were configured to forward outbound traffic through the SEC350 gateway.
 
 configure
 set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
@@ -113,9 +106,9 @@ bash
 Copy code
 
 
-## NAT Configuration (DMZ → WAN)
+## 6. NAT Configuration (DMZ → WAN)
 
-DMZ hosts use source NAT for outbound internet access.  
+DMZ hosts use source NAT for outbound internet access.
 
 configure
 set nat source rule 10 description "NAT FROM DMZ to WAN"
@@ -126,13 +119,13 @@ commit
 save
 exit
 
-shell
+pgsql
 Copy code
 
 
-## DNS Forwarding
+## 7. DNS Forwarding Configuration
 
-DNS forwarding allows DMZ hosts to resolve domains through the firewall.  
+DNS forwarding allows DMZ hosts to resolve domain names via the firewall.
 
 configure
 set service dns forwarding listen-address 172.16.50.2
@@ -146,16 +139,24 @@ markdown
 Copy code
 
 
-## Verification & Testing
+## 8. Verification and Testing
 
-**fw01:**  
-- `ping google.com` → confirms WAN connectivity + DNS  
+### fw01 (Firewall)
 
-**web01:**  
-- `ping 8.8.8.8` → confirms NAT  
-- `ping google.com` → confirms DNS forwarding  
+Tests performed:
+
+- `ping google.com` → verifies WAN connectivity + DNS resolution
+
+### web01 (DMZ Host)
+
+Tests performed:
+
+- `ping 8.8.8.8` → verifies NAT translation
+- `ping google.com` → verifies DNS forwarding
+
+All verification tests passed successfully.
 
 
-## Result
+## 9. Result
 
-All configurations and verification tests completed successfully.
+VyOS successfully routed WAN↔DMZ traffic, provided DNS forwarding, and performed NAT transla

@@ -1,115 +1,146 @@
 # SEC350 – Lab 01  
 ## Centralized Logging (rsyslog Configuration)
 
----
 
-### System Information
-- **Log Server:** log01-suat.gungor  
-- **Role:** Central Syslog Server  
-- **Protocol:** UDP / TCP 514  
-- **Clients:** fw01, web01, rw01  
+## 1. System Information
 
----
+| Field     | Value                         |
+|-----------|-------------------------------|
+| Hostname  | `log01-suat.gungor`           |
+| Role      | Central Syslog Server         |
+| Protocols | UDP 514 / TCP 514             |
+| Clients   | `fw01`, `web01`, `rw01`       |
 
-## Overview
 
-In this lab, `log01` was configured as a centralized logging server using **rsyslog**. Centralized logging allows systems across the network to forward log data to a single location for monitoring, troubleshooting, and security analysis. This configuration ensures that firewall, server, and client logs are preserved even if the originating system becomes unavailable.
+## 2. Overview
 
----
+In this lab, `log01` was configured as a centralized logging server using **rsyslog**. Centralized logging allows systems across the network to forward logs to a single host for monitoring, troubleshooting, and security analysis. This ensures logs remain accessible even if the originating system becomes unavailable.
 
-## Verifying rsyslog Service Status
 
-Before modifying the configuration, the rsyslog service was verified to ensure it was installed, enabled, and running.
+## 3. Verifying rsyslog Service Status
 
-```bash
+Before making changes, service status was verified to ensure rsyslog was installed, enabled, and running.
+
 sudo systemctl status rsyslog
-The service was confirmed to be active (running) and enabled at boot.
 
-Installing Required Tools
-The nano text editor was installed to allow configuration file editing.
-
-bash
+csharp
 Copy code
+
+The service was **active (running)** and enabled at boot.
+
+
+## 4. Installing Required Tools
+
+Nano was installed for configuration file editing.
+
 sudo dnf install -y nano
-Enabling Remote Syslog Reception
-By default, rsyslog does not listen for remote log messages. The configuration file was edited to enable both UDP and TCP log reception on port 514.
 
-bash
+pgsql
 Copy code
+
+
+## 5. Enabling Remote Syslog Reception
+
+By default, rsyslog does not accept remote log messages. The configuration file was edited to enable both UDP and TCP reception on port 514.
+
 sudo nano /etc/rsyslog.conf
+
+lua
+Copy code
+
 The following lines were uncommented:
 
-conf
-Copy code
 module(load="imudp")
 input(type="imudp" port="514")
 
 module(load="imtcp")
 input(type="imtcp" port="514")
-Restarting rsyslog
-After saving the configuration changes, the rsyslog service was restarted to apply them.
 
-bash
+shell
 Copy code
+
+
+## 6. Restarting rsyslog
+
+The service was restarted to apply changes.
+
 sudo systemctl restart rsyslog
-Verifying Listening Ports
-To confirm that rsyslog was actively listening for incoming logs, the following command was run:
 
 bash
 Copy code
+
+
+## 7. Verifying Listening Ports
+
+The following command confirmed rsyslog was listening for incoming remote logs:
+
 sudo ss -tulnp | grep 514
-The output confirmed that rsyslog was listening on:
 
-UDP 514
-
-TCP 514
-
-Client Log Forwarding Configuration
-Client systems (including fw01 and web01) were configured to forward logs to the centralized log server (log01).
-
-Each client’s rsyslog configuration file was edited:
-
-bash
+yaml
 Copy code
+
+Expected results:
+
+- UDP 514 — listening
+- TCP 514 — listening
+
+
+## 8. Client Log Forwarding Configuration (fw01/web01/rw01)
+
+Client systems were configured to forward logs to the centralized server:
+
 sudo nano /etc/rsyslog.conf
-The following line was added to forward logs to the log server:
 
-conf
+pgsql
 Copy code
-*.* @172.16.50.5:514
-For TCP-based forwarding, the following format can also be used:
 
-conf
-Copy code
-*.* @@172.16.50.5:514
-Restarting rsyslog on Clients
-After configuration changes, rsyslog was restarted on each client system.
+Add the following line for **UDP-based forwarding**:
 
-bash
+. @172.16.50.5:514
+
+markdown
 Copy code
+
+For **TCP-based forwarding**, use double `@@`:
+
+. @@172.16.50.5:514
+
+perl
+Copy code
+
+
+## 9. Restarting rsyslog on Clients
+
+After editing, each client was restarted:
+
 sudo systemctl restart rsyslog
-Log Verification
-To verify that logs were successfully received by the log server, test messages were generated on client systems.
 
 bash
 Copy code
+
+
+## 10. Generating Test Logs
+
+A test log message was generated from a client:
+
 logger "SEC350 test message from web01"
-On log01, log files were monitored to confirm receipt of the message:
 
-bash
+nginx
 Copy code
+
+
+## 11. Log Verification on Server (log01)
+
+To verify receipt, logs were observed on the log server:
+
 sudo tail -f /var/log/messages
-The test messages were successfully received, confirming proper log forwarding.
 
-Summary
-In this deliverable, centralized logging was successfully implemented by:
+pgsql
+Copy code
 
-Configuring log01 as a centralized rsyslog server
+Test messages were successfully observed, confirming proper log forwarding.
 
-Enabling UDP and TCP log reception on port 514
 
-Forwarding logs from firewall and server hosts
+## 12. Result
 
-Verifying successful log transmission using test messages
-
-This centralized logging setup provides a strong foundation for future security monitoring, incident response, and forensic analysis labs.
+Centralized logging was successfully implemented using rsyslog. Client logs were forward

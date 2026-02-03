@@ -57,6 +57,7 @@ After this configuration:
 - Password authentication is no longer required
 - SSH access is faster and more secure
 ---
+
 ## 3. Logging Authentication Events on Linux Systems
 
 ### Default Behavior
@@ -67,9 +68,8 @@ They are not forwarded by default for security reasons
 
 ### Relevant Facilities
 
-auth  
-
-authpriv  
+- auth
+- authpriv  
 
 ---
 
@@ -79,95 +79,110 @@ authpriv
 
 On web01, authentication logs were forwarded using a dedicated rsyslog client file:
 
+```
 /etc/rsyslog.d/sec350.conf
-
+```
 
 ### Configuration Entry
 
+```
 authpriv.* @172.16.50.5
 
-
 authpriv.* → authentication events  
+```
 
 @ → UDP transport  
 
+```
 172.16.50.5 → log01  
+```
 
 ### Restart rsyslog
 
 ```bash
 sudo systemctl restart rsyslog
-5. rsyslog Server Drop-In Configuration (log01)
-Why Use Drop-In Files
-Keeps /etc/rsyslog.conf clean
+```
+---
 
-Prevents configuration conflicts
+## 5. rsyslog Server Drop-In Configuration (log01)
 
-Easier troubleshooting and reuse
+### Why Use Drop-In Files
 
-Drop-In File Location
+- Keeps /etc/rsyslog.conf clean
+- Prevents configuration conflicts
+- Easier troubleshooting and reuse
+
+### Drop-In File Location
+```bash
 /etc/rsyslog.d/03-sec350.conf
-Functionality
-The configuration:
+```
 
-Listens on UDP/TCP 514
+### Functionality
 
-Uses dynamic templates
+- The configuration:
+- Listens on UDP/TCP 514
+- Uses dynamic templates
 
-Stores logs by:
+### Stores logs by:
 
-hostname
+- hostname
+- date
+- service
 
-date
-
-service
-
-Resulting Log Structure
+### Resulting Log Structure
+```lua
 /var/log/remote-syslog/
 └── web01-suat/
     └── 2026.02.03.suat.log
-6. Forwarding Authentication Events from VyOS
-Authentication Events
-VyOS generates authentication messages when users:
+```
 
-Log in
+## 6. Forwarding Authentication Events from VyOS
 
-Fail authentication
+### Authentication Events
 
-Exit and re-authenticate
+#### VyOS generates authentication messages when users:
 
-Syslog Forwarding Configuration
-VyOS was configured to forward logs to log01, allowing centralized review of firewall authentication activity.
+- Log in
+- Fail authentication
+- Exit and re-authenticate
+### Syslog Forwarding Configuration
+ - VyOS was configured to forward logs to log01, allowing centralized review of firewall authentication activity.
+### Result
+- VyOS authentication events appear alongside Linux system logs on the log server, enabling correlation across infrastructure layers.
 
-Result
-VyOS authentication events appear alongside Linux system logs on the log server, enabling correlation across infrastructure layers.
+---
 
-7. Verification and Testing
-Linux Authentication Test
-Failed SSH login attempts were generated from rw01 → web01
+## 7. Verification and Testing
 
-Events appeared in log01’s remote-syslog directory
+### Linux Authentication Test
 
-VyOS Authentication Test
-Repeated login attempts to VyOS
+- Failed SSH login attempts were generated from rw01 → web01
+- Events appeared in log01’s remote-syslog directory
 
-Authentication messages successfully forwarded and logged
+### VyOS Authentication Test
 
-8. Observations & Lessons Learned
-Authentication logs are intentionally isolated for security
+- Repeated login attempts to VyOS
+- Authentication messages successfully forwarded and logged
 
-Drop-in rsyslog configurations prevent duplication errors
+---
 
-Centralized logging simplifies forensic analysis
+## 8. Observations & Lessons Learned
 
-SSH key authentication greatly improves security and usability
+- Authentication logs are intentionally isolated for security
+- Drop-in rsyslog configurations prevent duplication errors
+- Centralized logging simplifies forensic analysis
+- SSH key authentication greatly improves security and usability
+- Logging pipelines must be validated end-to-end
 
-Logging pipelines must be validated end-to-end
+---
 
-Reflection
+### Reflection
+
 This lab demonstrated how authentication visibility, secure access, and structured logging work together to support incident response and monitoring. The techniques implemented here form a foundation for SIEM ingestion and advanced log analysis later in the course.
 
-References
+---
+
+### References
 rsyslog Documentation
 https://www.rsyslog.com/doc/
 

@@ -30,3 +30,30 @@ From the VyOS CLI:
 set system login user vyos authentication plaintext-password
 commit
 save
+```
+---
+## 2. SSH Key-Based Authentication (mgmt01 → Linux Hosts)
+### Key Generation (mgmt01)
+
+```bash
+ssh-keygen -t ed25519
+```
+
+### Keys are stored in:
+
+```
+~/.ssh/id_ed25519
+~/.ssh/id_ed25519.pub
+```
+
+### Copy Public Key to Remote Host
+
+Example for log01:
+```
+ssh-copy-id suat@172.16.50.5
+```
+After this configuration:
+
+- Password authentication is no longer required
+- SSH access is faster and more secure
+---

@@ -54,4 +54,6 @@ Once the correct filters were used, we were able to successfully complete the re
 
 ## Summary
 
-Overall, each issue was resolved through **systematic troubleshooting**: verifying configurations and adjusting settings step by step rather than making assumptions. This approach helped ensure that problems were identified accurately and fixed efficiently.
+Overall, each issue was resolved through **systematic troubleshooting**: verifying configurations and adjusting settings step by step rather than making assumptions. This approach helped ensure that problems were identified accurately and fixed efficiently. 
+
+# Also I would like to give credit to Kenneth(https://github.com/Foren-Ken) for trouble shooting my systems when he didnt have to and helping me figure out the RIP problem and Joe since he also helped us figure out the RIP problem
